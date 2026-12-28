@@ -64,9 +64,19 @@ vim.opt.winblend = 20
 
 vim.opt.formatoptions:append('mM')
 
+local signs = { Error = " ", Warn = " ", Hint = "󱩎 ", Info = " " }
+local severity = vim.diagnostic.severity
 vim.diagnostic.config({
     virtual_text  = true,
     virtual_lines = { current_line = true },
+    signs         = {
+        text = {
+            [severity.ERROR] = signs.Error,
+            [severity.WARN] = signs.Warn,
+            [severity.HINT] = signs.Hint,
+            [severity.INFO] = signs.Info,
+        },
+    },
 })
 
 vim.keymap.set('n', 'tn', ':<C-u>tabedit<CR>:<C-u>tabnext<CR>', { noremap = true, silent = true })
@@ -115,8 +125,3 @@ vim.api.nvim_create_autocmd('LspAttach', {
         end
     end,
 })
-local signs = { Error = " ", Warn = " ", Hint = "󱩎 ", Info = " " }
-for type, icon in pairs(signs) do
-    local hl = "DiagnosticSign" .. type
-    vim.fn.sign_define(hl, { text = icon, texthl = hl })
-end

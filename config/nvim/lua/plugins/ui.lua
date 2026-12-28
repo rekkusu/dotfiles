@@ -119,7 +119,7 @@ return {
                     },
                     {
                         sign = {
-                            name = { "diagnostic.*" },
+                            namespace = { "diagnostic/signs" },
                             maxwidth = 2,
                             auto = true
                         },
