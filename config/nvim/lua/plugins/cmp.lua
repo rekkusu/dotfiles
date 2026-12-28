@@ -13,9 +13,6 @@ return {
                         mode = 'symbol_text',
                         maxwidth = 100,
                         ellipsis_char = '...',
-                        symbol_map = {
-                            Copilot = '',
-                        },
                     }),
                 },
                 snippet = {
@@ -41,11 +38,6 @@ return {
                         name = 'nvim_lsp',
                         priority = 1,
                     },
-                    {
-                        name = "copilot",
-                        priority = 2,
-                    },
-                    { name = 'minuet' },
                     {
                         name = 'buffer',
                         priority = 2,
