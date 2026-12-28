@@ -45,6 +45,7 @@ return {
                         name = "copilot",
                         priority = 2,
                     },
+                    { name = 'minuet' },
                     {
                         name = 'buffer',
                         priority = 2,

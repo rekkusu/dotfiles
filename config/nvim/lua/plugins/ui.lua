@@ -80,31 +80,25 @@ return {
             vim.keymap.set('n', '<leader>gs', builtin.lsp_workspace_symbols, {})
         end,
     },
-    {
-        'nvim-treesitter/nvim-treesitter',
-        lazy = true,
-        event = 'VeryLazy',
-        config = function()
-            require('nvim-treesitter.configs').setup {
-                ensure_installed = 'all',
-                highlight = { enable = true },
-                indent = {
-                    enable = true,
-                },
-            }
-        end,
-    },
-    {
-        'nvim-treesitter/nvim-treesitter-context',
-        lazy = true,
-        event = 'VeryLazy',
-        opts = {
-        },
-        config = function()
-            vim.api.nvim_set_hl(0, 'TreesitterContext', { bg = '#444444' })
-            vim.api.nvim_set_hl(0, 'TreesitterContextLineNumber', { bg = '#444444' })
-        end,
-    },
+    --    {
+    --        'nvim-treesitter/nvim-treesitter',
+    --        lazy = false,
+    --        build = ':TSUpdate',
+    --        branch = 'main',
+    --        config = function()
+    --        end,
+    --    },
+    --    {
+    --        'nvim-treesitter/nvim-treesitter-context',
+    --        lazy = true,
+    --        event = 'VeryLazy',
+    --        opts = {
+    --        },
+    --        config = function()
+    --            vim.api.nvim_set_hl(0, 'TreesitterContext', { bg = '#444444' })
+    --            vim.api.nvim_set_hl(0, 'TreesitterContextLineNumber', { bg = '#444444' })
+    --        end,
+    --    },
     {
         'folke/trouble.nvim',
         opts = {

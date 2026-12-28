@@ -1,4 +1,5 @@
 return {
+    --[[
     {
         'zbirenbaum/copilot.lua',
         event = 'BufRead',
@@ -20,6 +21,7 @@ return {
             require("copilot_cmp").setup()
         end,
     },
+]]
     {
         "CopilotC-Nvim/CopilotChat.nvim",
         event = 'BufRead',
@@ -42,15 +44,5 @@ return {
                 require("CopilotChat.integrations.telescope").pick(actions.prompt_actions())
             end, keyopt)
         end,
-    },
-    {
-        "yetone/avante.nvim",
-        event = "VeryLazy",
-        opts = {
-        },
-        build = "make",
-        dependencies = {
-            "stevearc/dressing.nvim",
-        },
     },
 }
