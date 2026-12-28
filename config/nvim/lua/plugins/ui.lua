@@ -80,25 +80,35 @@ return {
             vim.keymap.set('n', '<leader>gs', builtin.lsp_workspace_symbols, {})
         end,
     },
-    --    {
-    --        'nvim-treesitter/nvim-treesitter',
-    --        lazy = false,
-    --        build = ':TSUpdate',
-    --        branch = 'main',
-    --        config = function()
-    --        end,
-    --    },
-    --    {
-    --        'nvim-treesitter/nvim-treesitter-context',
-    --        lazy = true,
-    --        event = 'VeryLazy',
-    --        opts = {
-    --        },
-    --        config = function()
-    --            vim.api.nvim_set_hl(0, 'TreesitterContext', { bg = '#444444' })
-    --            vim.api.nvim_set_hl(0, 'TreesitterContextLineNumber', { bg = '#444444' })
-    --        end,
-    --    },
+    {
+        'nvim-treesitter/nvim-treesitter',
+        branch = 'main',
+        lazy = false,
+        build = ':TSUpdate',
+        config = function()
+            -- Building parsers requires tree-sitter-cli
+            if vim.fn.executable('tree-sitter') == 1 then
+                require('nvim-treesitter').install({
+                    'python', 'typescript', 'tsx', 'javascript', 'go', 'rust',
+                    'bash', 'java', 'kotlin', 'astro', 'c_sharp', 'cpp',
+                    'json', 'yaml', 'toml', 'html', 'css',
+                })
+            end
+            vim.api.nvim_create_autocmd('FileType', {
+                callback = function(ev)
+                    pcall(vim.treesitter.start, ev.buf)
+                end,
+            })
+        end,
+    },
+    {
+        'nvim-treesitter/nvim-treesitter-context',
+        event = 'VeryLazy',
+        config = function()
+            vim.api.nvim_set_hl(0, 'TreesitterContext', { bg = '#444444' })
+            vim.api.nvim_set_hl(0, 'TreesitterContextLineNumber', { bg = '#444444' })
+        end,
+    },
     {
         'folke/trouble.nvim',
         opts = {
