@@ -8,7 +8,7 @@ package.path = package.path .. ";" .. vim.fn.expand("$HOME") .. "/.luarocks/shar
 package.path = package.path .. ";" .. vim.fn.expand("$HOME") .. "/.luarocks/share/lua/5.1/?.lua;"
 
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-if not vim.loop.fs_stat(lazypath) then
+if not vim.uv.fs_stat(lazypath) then
     vim.fn.system({
         "git",
         "clone",
@@ -38,7 +38,7 @@ vim.opt.softtabstop = 4
 vim.opt.laststatus = 3
 vim.opt.backupdir = vim.fn.stdpath('cache') .. '/backup'
 vim.opt.undofile = true
-vim.opt.undodir = vim.fn.stdpath('cache') .. '/undo'
+vim.opt.undodir = vim.fn.stdpath('state') .. '/undo'
 vim.opt.swapfile = false
 vim.opt.splitbelow = true
 vim.opt.splitright = true
