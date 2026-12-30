@@ -54,6 +54,7 @@ function prompt_host() {
         local id=$(grep "^ID=" /etc/os-release | cut -d '=' -f 2 | tr -d '"')
         case $id in
             ubuntu ) prompt_host_msg=$'\uf31b $HOST';;
+            debian ) prompt_host_msg=$'\uf306 $HOST';;
             arch ) prompt_host_msg=$'\uf303 $HOST';;
             * ) prompt_host_msg=$'\uf31a $HOST';;
         esac
