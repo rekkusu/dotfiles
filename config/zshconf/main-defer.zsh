@@ -6,7 +6,10 @@ bindkey '^xe' edit-command-line
 
 AUTOLS_LIMIT=100
 autols() {
-  lines=`ls | wc -l`
+  # do not pollute command substitutions such as $(cd dir && pwd)
+  (( ZSH_SUBSHELL )) && return 0
+
+  local lines=`ls | wc -l`
   if [ $lines -le $AUTOLS_LIMIT ]; then
     ls --color
   fi

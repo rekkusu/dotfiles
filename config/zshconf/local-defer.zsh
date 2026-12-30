@@ -1,5 +1,11 @@
 
 gadgets=( \
+    bun \
+    claude \
+    gcloud \
+    golang \
+    rye \
+    wsl \
 )
 
 for gadget in $gadgets; do
