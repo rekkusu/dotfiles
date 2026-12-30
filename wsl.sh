@@ -1,18 +1,34 @@
-# for WSL
-if [[ `uname -r` =~ .*WSL.* ]]; then
-  if [[ -z WINHOME ]]; then
-    export WINHOME=/mnt/c/Users/rex
-  fi
+#!/bin/bash
+# Copy the configs of Windows applications to the Windows side
+set -euo pipefail
+cd "$(dirname "$0")"
 
-  cp "$WINHOME/Application Data/wsltty/config" "$WINHOME/Application Data/wsltty/config.bak"
-  cp wsl/wsltty/config "$WINHOME/Application Data/wsltty/config"
-  cp wsl/wsltty/themes/favorite "$WINHOME/Application Data/wsltty/themes/favorite"
-
-  mkdir -p "$WINHOME/AppData/Roaming/alacritty"
-  cp wsl/alacritty/alacritty.yml "$WINHOME/AppData/Roaming/alacritty/alacritty.yml"
-
-  mkdir -p "$WINHOME/.config/wezterm"
-  cp wsl/wezterm/wezterm.lua "$WINHOME/.config/wezterm/wezterm.lua"
-else
+if [[ ! $(uname -r) =~ WSL ]]; then
   echo "Nothing to do"
+  exit
 fi
+
+if [[ -z ${WINHOME:-} ]]; then
+  WINHOME=$(wslpath "$(cd /mnt/c && cmd.exe /c 'echo %USERPROFILE%' 2>/dev/null | tr -d '\r')")
+fi
+
+if [[ ! -d $WINHOME ]]; then
+  echo "[!] Windows home directory not found: '$WINHOME'" >&2
+  exit 1
+fi
+
+src=wsl/wezterm/wezterm.lua
+dst=$WINHOME/.config/wezterm/wezterm.lua
+
+if cmp -s "$src" "$dst"; then
+  echo "[-] $dst is up to date"
+  exit
+fi
+
+mkdir -p "$(dirname "$dst")"
+if [[ -e $dst ]]; then
+  cp "$dst" "$dst.bak"
+  echo "[!] Saved existing $dst to $dst.bak"
+fi
+cp "$src" "$dst"
+echo "[+] Copied $dst"

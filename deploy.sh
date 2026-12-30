@@ -1,23 +1,34 @@
 #!/bin/bash
-cd `dirname "$0"`
+set -euo pipefail
+cd "$(dirname "$0")"
 
-if [[ ! -e $HOME/.zshenv ]]; then
-  ln -sr ./zshenv $HOME/.zshenv
-  echo "[+] Created symlink of .zshenv"
-fi
+# link <source> <destination>
+# An existing file that is not our symlink is moved aside, never overwritten.
+link() {
+  local src=$1 dst=$2
 
-CONFIGS=$(ls -1 config)
-for CONFIG in $(ls -1 config); do
-  if [[ ! -d $HOME/.config/$CONFIG ]]; then
-    ln -sr ./config/$CONFIG $HOME/.config/$CONFIG
-    echo "[+] Created symlink of .config/$CONFIG"
-  else
-    echo "[-] $HOME/.config/$CONFIG is already existing"
+  if [[ -L $dst && $(readlink -f "$dst") == $(readlink -f "$src") ]]; then
+    echo "[-] $dst is already linked"
+    return
   fi
+
+  if [[ -e $dst || -L $dst ]]; then
+    local backup
+    backup=$dst.bak.$(date +%Y%m%d%H%M%S)
+    mv -nT "$dst" "$backup"
+    echo "[!] Moved existing $dst to $backup"
+  fi
+
+  ln -srT "$src" "$dst"
+  echo "[+] Created symlink of $dst"
+}
+
+# zsh needs these for the completion cache and the history file
+mkdir -p "$HOME/.config" "$HOME/.cache/zsh" "$HOME/.local/state"
+
+link zshenv "$HOME/.zshenv"
+link tmux.conf "$HOME/.tmux.conf"
+
+for config in config/*; do
+  link "$config" "$HOME/.config/$(basename "$config")"
 done
-
-if [[ ! -e $HOME/.tmux.conf ]]; then
-  ln -sr ./tmux.conf $HOME/.tmux.conf
-  echo "[+] Created symlink of .tmux.conf"
-fi
-
